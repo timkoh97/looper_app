@@ -45,7 +45,10 @@ Ask testers to report the version shown after the title (e.g. v0.6.3).
 ## Pads
 
 - **My own generated pads**
-- **Different versions of pads, e.g. warm, shimmery**
+- **Different versions of pads, e.g. warm, shimmery.** Variations considered:
+  - Warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
+  - Warm ↔ bright could be one live tone slider (a filter), and movement an on/off toggle; shimmer, strings and choir need their own recordings or layers.
+  - Start with presets, but store them as layers per key so a mix slider can be added later.
 
 ## Future app
 
