@@ -75,16 +75,21 @@ for (const s of SERIES) {
 }
 
 const tip = document.getElementById('tip');
+// Dashed hover line, snapped to the nearest measured frequency (as on the fade-curve charts)
+const cross = add('line', { y1: M.t, y2: H - M.b, stroke: '#999', 'stroke-dasharray': '3 3', visibility: 'hidden' });
+const hideHover = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
 svg.addEventListener('mousemove', e => {
   const r = svg.getBoundingClientRect();
   const f = F_MIN * (F_MAX / F_MIN) ** ((e.clientX - r.left - M.l) / (W - M.l - M.r));
-  if (f < F_MIN || f > F_MAX) { tip.style.display = 'none'; return; }
+  if (f < F_MIN || f > F_MAX) { hideHover(); return; }
   const i = DATA.freqs.reduce((best, v, j) => Math.abs(Math.log(v / f)) < Math.abs(Math.log(DATA.freqs[best] / f)) ? j : best, 0);
+  const lineX = x(DATA.freqs[i]);
+  Object.entries({ x1: lineX, x2: lineX, visibility: 'visible' }).forEach(([k, v]) => cross.setAttribute(k, v));
   tip.innerHTML = `<b>${Math.round(DATA.freqs[i])} Hz</b><br>` +
     SERIES.map(s => `${s.label}: ${DATA.curves[s.key][i] > 0 ? '+' : ''}${DATA.curves[s.key][i].toFixed(1)} dB`).join('<br>');
   Object.assign(tip.style, { display: 'block', left: `${e.clientX + 14}px`, top: `${e.clientY + 14}px` });
 });
-svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+svg.addEventListener('mouseleave', hideHover);
 </script>
 </body>
 </html>
