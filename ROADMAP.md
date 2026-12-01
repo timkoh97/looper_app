@@ -4,7 +4,7 @@ Planned work for Pad Looper, grouped by theme. Shipped changes are recorded in [
 
 ## Testing and fixes
 
-Ask testers to report the version shown after the title (e.g. v0.7.1).
+Ask testers to report the version shown after the title (e.g. v0.7.2).
 
 ### Device testing
 

@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Layout grid ----------
  * Landscape: tone | keyboard | volume | PANIC / STOP (top) and output toggle (bottom) at the screen edge.
  * Portrait (see media query): keyboard | one column of PANIC / STOP → volume → tone → output.
- * .side is display: contents, so its controls are placed directly on this grid. */
+ * In landscape .side and .sliders are display: contents, so their controls sit directly on this grid. */
 .main {
   flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px;
   grid-template-columns: 76px 1fr 76px 104px;
@@ -77,7 +77,7 @@ button { font: inherit; color: inherit; }
     "tone keyboard volume ."
     "tone keyboard volume output";
 }
-.side { display: contents; }
+.side, .sliders { display: contents; }
 .keyboard { grid-area: keyboard; }
 .tone { grid-area: tone; }
 .volume { grid-area: volume; }
@@ -178,17 +178,16 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Portrait: keyboard rotated 90° anticlockwise ---------- */
 @media (orientation: portrait) {
-  .main {
-    grid-template-columns: 1fr 88px;
-    grid-template-areas: "keyboard panic" "keyboard volume" "keyboard tone" "keyboard output";
-    /* The open slider's row takes the space (1fr); the closed one shrinks to its button (0fr, 52 px).
-     * Both rows stay flexible so the swap animates; older browsers just switch instantly. */
-    grid-template-rows: auto minmax(52px, 1fr) minmax(52px, 0fr) auto;
-    transition: grid-template-rows .3s ease-in-out;
-  }
-  .main[data-open-slider="tone"] { grid-template-rows: auto minmax(52px, 0fr) minmax(52px, 1fr) auto; }
+  .main { grid-template-columns: 1fr 88px; grid-template-rows: 1fr; grid-template-areas: "keyboard side"; }
+  .side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  /* .sliders always fills the space between PANIC / STOP and the output toggle, so those never move.
+   * Inside it, the open panel's flex-grow eases 0 → 1 while the closed one's eases 1 → 0 (min 52 px,
+   * its button), so the two always share the same total height. */
+  .sliders { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+  .slider-panel { flex: 0 0 52px; transition: flex-grow .3s ease-in-out; position: relative; overflow: hidden; }
+  .main[data-open-slider="volume"] .volume,
+  .main[data-open-slider="tone"] .tone { flex-grow: 1; }
   /* The button and the slider body overlap and crossfade; the panel clips the body while it shrinks */
-  .slider-panel { position: relative; overflow: hidden; }
   .panel-toggle { display: flex; position: absolute; top: 0; left: 0; }
   .panel-toggle, .panel-body { transition: opacity .3s ease-in-out, visibility .3s; }
   .main[data-open-slider="volume"] .volume .panel-toggle,
@@ -211,7 +210,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .main, .panel-toggle, .panel-body { transition: none; }
+  .slider-panel, .panel-toggle, .panel-body { transition: none; }
 }
 
 /* ---------- Settings dialog ---------- */

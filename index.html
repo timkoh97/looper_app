@@ -24,7 +24,7 @@
     <header class="topbar">
       <div class="brand">
         <h1 class="app-title">Pad <span>Looper</span></h1>
-        <span class="app-version">v0.7.1</span> <!-- bump with CHANGELOG.md on each release -->
+        <span class="app-version">v0.7.2</span> <!-- bump with CHANGELOG.md on each release -->
       </div>
       <div class="topbar-right">
         <span id="now-playing" class="now-playing" title="Now playing">—</span>
@@ -36,43 +36,45 @@
 
     <!-- data-open-slider: which slider is expanded in portrait (the other collapses to a button) -->
     <main class="main" data-open-slider="volume">
-      <section class="slider-panel tone" data-slider="tone">
-        <button class="panel-toggle" aria-expanded="false" aria-controls="tone-slider">
-          TONE <span id="tone-toggle-value">Neutral</span>
-        </button>
-        <div class="panel-body">
-          <small>Bright</small>
-          <div id="tone-slider" class="v-slider bipolar" role="slider" tabindex="0" aria-label="Tone"
-               aria-valuemin="-100" aria-valuemax="100" aria-orientation="vertical">
-            <div class="v-slider-fill"></div>
-            <div class="v-slider-thumb"></div>
-          </div>
-          <small>Warm</small>
-          <span class="slider-label tone-label">
-            <span id="tone-amount">0</span>
-            <small id="tone-side" class="tone-side"></small>
-          </span>
-        </div>
-      </section>
-
       <div id="keyboard" class="keyboard" aria-label="Keys"></div>
 
       <aside class="side">
         <button id="panic" class="panic" aria-label="Panic: stop all sound">PANIC /<br>STOP</button>
-        <section class="slider-panel volume" data-slider="volume">
-          <button class="panel-toggle" aria-expanded="true" aria-controls="volume-slider">
-            VOLUME <span id="volume-toggle-value">75%</span>
-          </button>
-          <div class="panel-body">
-            <small>Vol</small>
-            <div id="volume-slider" class="v-slider" role="slider" tabindex="0" aria-label="Volume"
-                 aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical">
-              <div class="v-slider-fill"></div>
-              <div class="v-slider-thumb"></div>
+        <!-- Portrait: fills the space between PANIC / STOP and the output toggle, so they never move -->
+        <div class="sliders">
+          <section class="slider-panel volume" data-slider="volume">
+            <button class="panel-toggle" aria-expanded="true" aria-controls="volume-slider">
+              VOLUME <span id="volume-toggle-value">75%</span>
+            </button>
+            <div class="panel-body">
+              <small>Vol</small>
+              <div id="volume-slider" class="v-slider" role="slider" tabindex="0" aria-label="Volume"
+                   aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical">
+                <div class="v-slider-fill"></div>
+                <div class="v-slider-thumb"></div>
+              </div>
+              <span id="volume-label" class="slider-label">75%</span>
             </div>
-            <span id="volume-label" class="slider-label">75%</span>
-          </div>
-        </section>
+          </section>
+          <section class="slider-panel tone" data-slider="tone">
+            <button class="panel-toggle" aria-expanded="false" aria-controls="tone-slider">
+              TONE <span id="tone-toggle-value">Neutral</span>
+            </button>
+            <div class="panel-body">
+              <small>Bright</small>
+              <div id="tone-slider" class="v-slider bipolar" role="slider" tabindex="0" aria-label="Tone"
+                   aria-valuemin="-100" aria-valuemax="100" aria-orientation="vertical">
+                <div class="v-slider-fill"></div>
+                <div class="v-slider-thumb"></div>
+              </div>
+              <small>Warm</small>
+              <span class="slider-label tone-label">
+                <span id="tone-amount">0</span>
+                <small id="tone-side" class="tone-side"></small>
+              </span>
+            </div>
+          </section>
+        </div>
         <button id="output-toggle" class="output-toggle" data-mode="stereo">
           <span class="dots"><i></i><i></i></span>
           <span class="mode-label">STEREO</span>

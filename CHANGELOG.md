@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.7.2] – 2026-12-01
+
+### Fixed
+
+- **Jumpy slider animation (portrait):** on iPhone, switching between the volume and tone sliders made the buttons, including STEREO, jump up and down. The two sliders now share a fixed space between PANIC / STOP and STEREO, so those never move, and they resize in a way Safari animates smoothly.
+
 ## [0.7.1] – 2026-12-01
 
 ### Changed
@@ -147,7 +153,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/timkoh97/looper_app/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/timkoh97/looper_app/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/timkoh97/looper_app/compare/v0.6.3...v0.7.0
 [0.6.3]: https://github.com/timkoh97/looper_app/compare/v0.6.2...v0.6.3
