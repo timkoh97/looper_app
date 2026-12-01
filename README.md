@@ -7,12 +7,13 @@ A web/mobile worship pad player, hosted on GitHub Pages. Tap a key (C–B) to pl
 ## Features
 
 - **12 keys**, played on a piano-style keyboard. On a phone held upright, the keyboard is turned 90° anticlockwise.
-- **Layout:** in landscape, the volume slider runs the full height of the screen, with PANIC / STOP and the stereo/mono toggle at the screen edge. In portrait, they're stacked in one column.
+- **Layout:** in landscape, the warmth slider sits left of the keyboard and the volume slider runs the full height on the right, with PANIC / STOP and the stereo/mono toggle at the screen edge. In portrait, they're stacked in one column, with one slider open at a time; tap VOLUME or WARMTH to switch.
 - **Seamless looping:** near the end of a pad, it crossfades into a fresh copy of itself.
 - **Crossfades:** changing key crossfades between pads on skewed S-curves: the old pad drops away early and the new one arrives late, so the sound dips by about 14 dB mid-crossfade to mark the change. Starting from silence fades in on a plain S-curve. The length is set in ⚙ settings (0–20 s, default 4 s). Tapping the playing key fades it out.
 - **Two-pad limit:** while two pads are crossfading, other key taps are ignored and the key glows gold briefly. PANIC / STOP still works.
 - **PANIC / STOP:** cuts all sound immediately, with a 50 ms fade to avoid a click.
 - **Volume:** 0–100%. Changes only when you drag, so a stray tap can't jump it.
+- **Warmth:** one tone slider, centre neutral. Up is warmer (darker, fuller), down is brighter (more presence and air). It snaps to neutral near the centre; double-tap to reset. See [docs/warmth-eq-v0.7.0.html](docs/warmth-eq-v0.7.0.html).
 - **Stereo / mono toggle:** mono combines both channels and sends the result to both speakers.
 - **Offline:** ⚙ → *Download for offline*. Add the app to your home screen so the browser keeps the downloaded pads.
 - **Key highlighting:** the playing key is solid gold; the outgoing key pulses until its fade ends.
@@ -95,8 +96,9 @@ python -m http.server 8000
 index.html, css/style.css     UI
 js/main.js                    wiring
 js/audioEngine.js             voices, fade curves, two-pad limit, looping, panic, stereo/mono
+js/warmthEq.js                warmth (tone) filter chain
 js/pads.js                    keys, files, loudness matching
-js/ui.js                      keyboard, key highlights and glow, vertical slider, toast
+js/ui.js                      keyboard, key highlights and glow, vertical sliders, toast
 js/settings.js                localStorage settings
 js/offline.js, sw.js          offline download + service worker
 js/mobileSupport.js           wake lock, media session, iOS audio session

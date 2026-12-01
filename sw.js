@@ -7,7 +7,7 @@
  * Bump SHELL_CACHE's version when shipping app changes so old shells are cleared.
  */
 
-const SHELL_CACHE = 'pad-looper-shell-v21';
+const SHELL_CACHE = 'pad-looper-shell-v22';
 const PAD_CACHE = 'pad-looper-pads-v1'; // must match PAD_CACHE_NAME in js/offline.js
 
 const SHELL_FILES = [
@@ -16,6 +16,7 @@ const SHELL_FILES = [
   'css/style.css',
   'js/main.js',
   'js/audioEngine.js',
+  'js/warmthEq.js',
   'js/pads.js',
   'js/settings.js',
   'js/offline.js',

@@ -4,14 +4,16 @@
  * Each pad streams through an <audio> element into the Web Audio graph (streaming avoids
  * holding ~100 MB of decoded audio per pad in memory on phones):
  *
- *   <audio> → trim (loudness match) → fade → master (volume) ─┬→ stereoGain ─────────────→ speakers
- *                                                             └→ monoGain (1 channel) ──→ speakers
+ *   <audio> → trim (loudness match) → fade → master (volume) → warmth EQ ─┬→ stereoGain ─────────────→ speakers
+ *                                                                         └→ monoGain (1 channel) ──→ speakers
  *
  * Features: skewed S-curve crossfades between keys that dip in the middle to mark the change,
  * a two-pad limit (taps are ignored while two pads are crossfading), seamless looping by
  * crossfading a pad into a fresh copy of itself near its end, panic stop,
- * and a click-free stereo/mono switch.
+ * a warmth (tone) control, and a click-free stereo/mono switch.
  */
+
+import { createWarmthEq } from './warmthEq.js';
 
 const VOICE_COUNT = 6;              // enough for a key crossfade overlapping a loop crossfade, plus rapid taps
 const LOOP_CROSSFADE_SEC = 8;       // fixed self-crossfade at the loop point
@@ -161,8 +163,10 @@ export class PadEngine {
     this.onError = onError;
     this.ctx = null;
     this.voices = [];
+    this.warmthEq = null;
     this.activePadId = null;
     this.volumePercent = 75;
+    this.warmth = 0;
     this.outputMode = 'stereo';
   }
 
@@ -237,6 +241,12 @@ export class PadEngine {
     if (this.ctx) this.#applyVolume(VOLUME_SMOOTHING_SEC);
   }
 
+  /** Sets tone from −100 (bright) through 0 (neutral) to +100 (warm). */
+  setWarmth(warmth) {
+    this.warmth = warmth;
+    this.warmthEq?.setWarmth(warmth);
+  }
+
   /** Switches between 'stereo' and 'mono' without interrupting playback. */
   setOutputMode(mode) {
     this.outputMode = mode;
@@ -249,8 +259,11 @@ export class PadEngine {
     this.stereoGain = ctx.createGain();
     this.monoGain = ctx.createGain();
     Object.assign(this.monoGain, { channelCount: 1, channelCountMode: 'explicit', channelInterpretation: 'speakers' });
-    this.master.connect(this.stereoGain).connect(ctx.destination);
-    this.master.connect(this.monoGain).connect(ctx.destination);
+    this.warmthEq = createWarmthEq(ctx);
+    this.master.connect(this.warmthEq.input);
+    this.warmthEq.output.connect(this.stereoGain).connect(ctx.destination);
+    this.warmthEq.output.connect(this.monoGain).connect(ctx.destination);
+    this.warmthEq.setWarmth(this.warmth);
     this.#applyVolume(0);
     this.#applyOutputMode(0);
 

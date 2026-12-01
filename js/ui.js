@@ -1,5 +1,5 @@
 /**
- * ui.js — DOM building blocks: piano keyboard, vertical volume slider, toast messages.
+ * ui.js — DOM building blocks: piano keyboard, vertical sliders, toast messages.
  * Layout (landscape vs rotated portrait) is handled purely in CSS.
  */
 
@@ -47,19 +47,33 @@ export function glowKey(container, padId) {
 }
 
 /**
- * Turns `element` into a vertical 0–100 slider.
- * Dragging moves the value relative to where it was (a stray tap never jumps the volume).
+ * Turns `element` into a vertical slider from `min` (bottom) to `max` (top).
+ * Dragging moves the value relative to where it was (a stray tap never jumps it).
+ * With a `centre` (e.g. 0 on a −100…100 slider), the fill grows from the centre, values within
+ * `snapRange` of it snap to it, and a double-tap resets to it.
  * @returns {{setValue: (value: number) => void}}
  */
-export function createVerticalSlider(element, { value, onInput }) {
+export function createVerticalSlider(element, {
+  value, min = 0, max = 100, centre = null, snapRange = 0, formatValue = v => `${v}%`, onInput,
+}) {
+  const DOUBLE_TAP_MS = 350;
+  const TAP_MOVE_PX = 6;
   let currentValue = value;
   let drag = null;
-  const clamp = v => Math.min(100, Math.max(0, Math.round(v)));
+  let lastTapTime = 0;
+  const range = max - min;
+  const toFraction = v => (v - min) / range;
+  const clamp = v => Math.min(max, Math.max(min, Math.round(v)));
+  const snap = v => (centre !== null && Math.abs(v - centre) <= snapRange ? centre : v);
 
   const render = () => {
-    element.style.setProperty('--value', currentValue / 100);
+    const position = toFraction(currentValue);
+    const origin = toFraction(centre ?? min);
+    element.style.setProperty('--value', position);
+    element.style.setProperty('--fill-start', Math.min(position, origin));
+    element.style.setProperty('--fill-size', Math.abs(position - origin));
     element.setAttribute('aria-valuenow', currentValue);
-    element.setAttribute('aria-valuetext', `${currentValue}%`);
+    element.setAttribute('aria-valuetext', formatValue(currentValue));
   };
   const setValue = (newValue, notify) => {
     newValue = clamp(newValue);
@@ -75,16 +89,25 @@ export function createVerticalSlider(element, { value, onInput }) {
   });
   element.addEventListener('pointermove', event => {
     if (!drag) return;
-    setValue(drag.startValue + ((drag.startY - event.clientY) / drag.height) * 100, true);
+    setValue(snap(drag.startValue + ((drag.startY - event.clientY) / drag.height) * range), true);
   });
-  const endDrag = () => { drag = null; };
-  element.addEventListener('pointerup', endDrag);
-  element.addEventListener('pointercancel', endDrag);
+  element.addEventListener('pointerup', event => {
+    const isTap = drag && Math.abs(event.clientY - drag.startY) < TAP_MOVE_PX;
+    drag = null;
+    if (!isTap || centre === null) return;
+    if (event.timeStamp - lastTapTime < DOUBLE_TAP_MS) {
+      setValue(centre, true);
+      lastTapTime = 0;
+    } else {
+      lastTapTime = event.timeStamp;
+    }
+  });
+  element.addEventListener('pointercancel', () => { drag = null; });
   element.addEventListener('keydown', event => {
     const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[event.key];
     if (step) {
       event.preventDefault();
-      setValue(currentValue + step, true);
+      setValue(currentValue + step * range / 100, true);
     }
   });
 

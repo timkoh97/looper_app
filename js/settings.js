@@ -7,6 +7,7 @@ const STORAGE_KEY = 'padLooper.settings.v1';
 const DEFAULT_SETTINGS = Object.freeze({
   crossfadeSec: 4,
   volumePercent: 75,
+  warmth: 0, // −100 (bright) … 0 (neutral) … +100 (warm)
   outputMode: 'stereo',
 });
 

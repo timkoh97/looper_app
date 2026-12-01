@@ -13,12 +13,25 @@ const settings = loadSettings();
 const availablePadFiles = PADS.filter(pad => pad.isAvailable).map(pad => pad.file);
 let lastPlayedPadId = null;
 
+/** Warmth as words, e.g. "Warm 30", "Neutral", "Bright 20". */
+const describeWarmth = warmth =>
+  warmth === 0 ? 'Neutral' : `${warmth > 0 ? 'Warm' : 'Bright'} ${Math.abs(warmth)}`;
+
+/** Signed number with a true minus sign, e.g. "+30", "0", "−20". */
+const formatSigned = value => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : '0');
+
 const elements = {
+  main: document.querySelector('.main'),
   keyboard: document.getElementById('keyboard'),
   nowPlaying: document.getElementById('now-playing'),
   panic: document.getElementById('panic'),
   volumeSlider: document.getElementById('volume-slider'),
   volumeLabel: document.getElementById('volume-label'),
+  volumeToggleValue: document.getElementById('volume-toggle-value'),
+  warmthSlider: document.getElementById('warmth-slider'),
+  warmthLabel: document.getElementById('warmth-label'),
+  warmthToggleValue: document.getElementById('warmth-toggle-value'),
+  panelToggles: document.querySelectorAll('.panel-toggle'),
   outputToggle: document.getElementById('output-toggle'),
   settingsButton: document.getElementById('settings-button'),
   settingsCrossfadeLabel: document.getElementById('settings-crossfade-label'),
@@ -41,12 +54,23 @@ function updateSetting(name, value) {
 
 function renderSettings() {
   elements.volumeLabel.textContent = `${settings.volumePercent}%`;
+  elements.volumeToggleValue.textContent = `${settings.volumePercent}%`;
+  elements.warmthLabel.textContent = formatSigned(settings.warmth);
+  elements.warmthToggleValue.textContent = describeWarmth(settings.warmth);
   elements.outputToggle.dataset.mode = settings.outputMode;
   elements.outputToggle.querySelector('.mode-label').textContent = settings.outputMode.toUpperCase();
   elements.outputToggle.setAttribute('aria-label', `Output: ${settings.outputMode}. Tap to switch.`);
   elements.settingsCrossfadeLabel.textContent = `${settings.crossfadeSec} s`;
   elements.crossfadeInput.value = settings.crossfadeSec;
   elements.crossfadeValue.textContent = `${settings.crossfadeSec} s`;
+}
+
+/** Portrait: expands one slider panel ('volume' or 'warmth'); the other collapses to its button. */
+function openSliderPanel(name) {
+  elements.main.dataset.openSlider = name;
+  for (const toggle of elements.panelToggles) {
+    toggle.setAttribute('aria-expanded', String(toggle.closest('.slider-panel').dataset.slider === name));
+  }
 }
 
 function handleKeyTap(pad) {
@@ -110,6 +134,23 @@ function wireControls() {
     },
   });
 
+  createVerticalSlider(elements.warmthSlider, {
+    value: settings.warmth,
+    min: -100,
+    max: 100,
+    centre: 0,
+    snapRange: 4,
+    formatValue: describeWarmth,
+    onInput: warmth => {
+      engine.setWarmth(warmth);
+      updateSetting('warmth', warmth);
+    },
+  });
+
+  for (const toggle of elements.panelToggles) {
+    toggle.addEventListener('click', () => openSliderPanel(toggle.closest('.slider-panel').dataset.slider));
+  }
+
   elements.outputToggle.addEventListener('click', () => {
     const mode = settings.outputMode === 'stereo' ? 'mono' : 'stereo';
     engine.setOutputMode(mode);
@@ -132,6 +173,7 @@ function wireControls() {
 
 configureAudioSession();
 engine.setVolume(settings.volumePercent);
+engine.setWarmth(settings.warmth);
 engine.setOutputMode(settings.outputMode);
 wireControls();
 renderSettings();

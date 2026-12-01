@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.7.0] – 2026-12-01
+
+### Added
+
+- **Warmth slider:** one tone control, neutral in the centre. Up makes the pad warmer: the top end is gently rolled off and the bass filled out. Down makes it brighter: more presence and air, with the bass only trimmed slightly so the pad doesn't go thin. It snaps to neutral near the centre, double-tap resets it, and it's remembered between visits. Loudness stays within about 0.6 dB across the range.
+- **Layout:** in landscape, the warmth slider sits to the left of the keyboard. In portrait, one slider is open at a time: tap WARMTH (below the volume slider) to open it, and VOLUME to switch back. The collapsed button shows the current value.
+
 ## [0.6.3] – 2026-11-28
 
 ### Fixed
@@ -133,7 +140,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/timkoh97/looper_app/compare/v0.6.3...v0.7.0
 [0.6.3]: https://github.com/timkoh97/looper_app/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/timkoh97/looper_app/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/timkoh97/looper_app/compare/v0.6.0...v0.6.1

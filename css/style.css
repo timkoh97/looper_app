@@ -64,10 +64,28 @@ button { font: inherit; color: inherit; }
   padding: 4px 10px; font-size: 12px; cursor: pointer;
 }
 
-.main { flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0; }
+/* ---------- Layout grid ----------
+ * Landscape: warmth | keyboard | volume | PANIC / STOP (top) and output toggle (bottom) at the screen edge.
+ * Portrait (see media query): keyboard | one column of PANIC / STOP → volume → warmth → output.
+ * .side is display: contents, so its controls are placed directly on this grid. */
+.main {
+  flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px;
+  grid-template-columns: 76px 1fr 76px 104px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "warmth keyboard volume panic"
+    "warmth keyboard volume ."
+    "warmth keyboard volume output";
+}
+.side { display: contents; }
+.keyboard { grid-area: keyboard; }
+.warmth { grid-area: warmth; }
+.volume { grid-area: volume; }
+.panic { grid-area: panic; }
+.output-toggle { grid-area: output; }
 
 /* ---------- Keyboard (landscape: C on the left) ---------- */
-.keyboard { flex: 1; position: relative; display: flex; border-radius: 10px; overflow: hidden; }
+.keyboard { position: relative; display: flex; border-radius: 10px; overflow: hidden; }
 .key {
   border: none; cursor: pointer; font-weight: 600;
   display: flex; justify-content: center; align-items: flex-end; padding: 10px;
@@ -104,33 +122,25 @@ button { font: inherit; color: inherit; }
   from { background-color: var(--accent); color: #000; }
 }
 
-/* ---------- Side panel ----------
- * Landscape: volume slider gets the full height; PANIC / STOP (top) and output toggle (bottom) sit at the screen edge.
- * Portrait (see media query): single column PANIC / STOP → volume → output. */
-.side {
-  display: grid; gap: 12px;
-  grid-template-columns: 76px 104px;
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "volume panic"
-    "volume ."
-    "volume output";
-}
-.side .panic { grid-area: panic; }
-.side .volume { grid-area: volume; }
-.side .output-toggle { grid-area: output; }
+/* ---------- Side controls ---------- */
 .panic {
   height: 72px; border: none; border-radius: 12px; cursor: pointer;
   background: var(--danger); color: #fff; font-weight: 800; letter-spacing: 1px; font-size: 15px; line-height: 1.2;
 }
 .panic:active { filter: brightness(.8); }
 
-.volume {
-  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
-  background: var(--panel); border-radius: 12px; padding: 12px 0;
+/* Slider panels: the body (label, slider, value) shows in landscape; in portrait one panel
+ * collapses to its toggle button (see media query). */
+.slider-panel { min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-radius: 12px; }
+.panel-toggle {
+  display: none; width: 100%; height: 52px; border: none; background: none; cursor: pointer;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
 }
-.volume small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
-.volume-label { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.panel-toggle span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.panel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
+.panel-body small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.slider-label { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Custom vertical slider (native vertical ranges are inconsistent across mobile browsers) */
 .v-slider {
@@ -141,12 +151,15 @@ button { font: inherit; color: inherit; }
 .v-slider::before { /* track */
   content: ""; position: absolute; top: 0; bottom: 0; width: 8px; border-radius: 4px; background: #2c313d;
 }
-.v-slider-fill {
-  position: absolute; bottom: 0; width: 8px; border-radius: 4px; background: var(--accent);
-  height: calc(var(--value) * 100%);
+.v-slider-fill { /* from the bottom, or from the centre on a bipolar slider; set by ui.js */
+  position: absolute; width: 8px; border-radius: 4px; background: var(--accent);
+  bottom: calc(var(--fill-start) * 100%); height: calc(var(--fill-size) * 100%);
+}
+.v-slider.bipolar::after { /* centre (neutral) mark */
+  content: ""; position: absolute; top: 50%; width: 20px; height: 2px; background: var(--muted); transform: translateY(-50%);
 }
 .v-slider-thumb {
-  position: absolute; width: 32px; height: 14px; border-radius: 7px; background: var(--text);
+  position: absolute; z-index: 1; width: 32px; height: 14px; border-radius: 7px; background: var(--text);
   bottom: calc(var(--value) * 100%); transform: translateY(50%);
 }
 .v-slider:focus-visible .v-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -162,7 +175,19 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Portrait: keyboard rotated 90° anticlockwise ---------- */
 @media (orientation: portrait) {
-  .side { display: flex; flex-direction: column; width: 88px; }
+  .main {
+    grid-template-columns: 1fr 88px;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "keyboard panic" "keyboard volume" "keyboard warmth" "keyboard output";
+  }
+  .main[data-open-slider="warmth"] { grid-template-rows: auto auto 1fr auto; }
+  /* Only the open slider shows its body; the other shows its toggle button */
+  .panel-toggle { display: flex; }
+  .panel-body { display: none; }
+  .main[data-open-slider="volume"] .volume .panel-toggle,
+  .main[data-open-slider="warmth"] .warmth .panel-toggle { display: none; }
+  .main[data-open-slider="volume"] .volume .panel-body,
+  .main[data-open-slider="warmth"] .warmth .panel-body { display: flex; }
   .settings-button .long-label { display: none; }
   .keyboard { flex-direction: column-reverse; }
   .white {
