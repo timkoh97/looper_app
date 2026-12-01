@@ -46,6 +46,7 @@ Ask testers to report the version shown after the title (e.g. v0.7.2).
 ## Pads
 
 - **My own generated pads**
+- **AAC instead of MP3** to reduce file sizes for no quality loss
 - **Different versions of pads, e.g. warm, shimmery.** Variations considered:
   - Warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
   - Warm ↔ bright shipped as the Tone slider (0.7.0). Movement could be an on/off toggle; shimmer, strings and choir need their own recordings or layers.
