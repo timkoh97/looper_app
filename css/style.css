@@ -65,21 +65,21 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Layout grid ----------
- * Landscape: warmth | keyboard | volume | PANIC / STOP (top) and output toggle (bottom) at the screen edge.
- * Portrait (see media query): keyboard | one column of PANIC / STOP → volume → warmth → output.
+ * Landscape: tone | keyboard | volume | PANIC / STOP (top) and output toggle (bottom) at the screen edge.
+ * Portrait (see media query): keyboard | one column of PANIC / STOP → volume → tone → output.
  * .side is display: contents, so its controls are placed directly on this grid. */
 .main {
   flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px;
   grid-template-columns: 76px 1fr 76px 104px;
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "warmth keyboard volume panic"
-    "warmth keyboard volume ."
-    "warmth keyboard volume output";
+    "tone keyboard volume panic"
+    "tone keyboard volume ."
+    "tone keyboard volume output";
 }
 .side { display: contents; }
 .keyboard { grid-area: keyboard; }
-.warmth { grid-area: warmth; }
+.tone { grid-area: tone; }
 .volume { grid-area: volume; }
 .panic { grid-area: panic; }
 .output-toggle { grid-area: output; }
@@ -141,6 +141,9 @@ button { font: inherit; color: inherit; }
 .panel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
 .panel-body small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
 .slider-label { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Tone value: amount with the side (Bright / Warm) underneath; height kept steady at neutral */
+.tone-label { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.panel-body .tone-side { min-height: 1.2em; color: var(--accent); }
 
 /* Custom vertical slider (native vertical ranges are inconsistent across mobile browsers) */
 .v-slider {
@@ -177,17 +180,21 @@ button { font: inherit; color: inherit; }
 @media (orientation: portrait) {
   .main {
     grid-template-columns: 1fr 88px;
-    grid-template-rows: auto 1fr auto auto;
-    grid-template-areas: "keyboard panic" "keyboard volume" "keyboard warmth" "keyboard output";
+    grid-template-areas: "keyboard panic" "keyboard volume" "keyboard tone" "keyboard output";
+    /* The open slider's row takes the space (1fr); the closed one shrinks to its button (0fr, 52 px).
+     * Both rows stay flexible so the swap animates; older browsers just switch instantly. */
+    grid-template-rows: auto minmax(52px, 1fr) minmax(52px, 0fr) auto;
+    transition: grid-template-rows .3s ease-in-out;
   }
-  .main[data-open-slider="warmth"] { grid-template-rows: auto auto 1fr auto; }
-  /* Only the open slider shows its body; the other shows its toggle button */
-  .panel-toggle { display: flex; }
-  .panel-body { display: none; }
+  .main[data-open-slider="tone"] { grid-template-rows: auto minmax(52px, 0fr) minmax(52px, 1fr) auto; }
+  /* The button and the slider body overlap and crossfade; the panel clips the body while it shrinks */
+  .slider-panel { position: relative; overflow: hidden; }
+  .panel-toggle { display: flex; position: absolute; top: 0; left: 0; }
+  .panel-toggle, .panel-body { transition: opacity .3s ease-in-out, visibility .3s; }
   .main[data-open-slider="volume"] .volume .panel-toggle,
-  .main[data-open-slider="warmth"] .warmth .panel-toggle { display: none; }
-  .main[data-open-slider="volume"] .volume .panel-body,
-  .main[data-open-slider="warmth"] .warmth .panel-body { display: flex; }
+  .main[data-open-slider="tone"] .tone .panel-toggle,
+  .main:not([data-open-slider="volume"]) .volume .panel-body,
+  .main:not([data-open-slider="tone"]) .tone .panel-body { opacity: 0; visibility: hidden; }
   .settings-button .long-label { display: none; }
   .keyboard { flex-direction: column-reverse; }
   .white {
@@ -201,6 +208,10 @@ button { font: inherit; color: inherit; }
   }
   .key-label { flex-direction: row; }
   .key-label .sep { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main, .panel-toggle, .panel-body { transition: none; }
 }
 
 /* ---------- Settings dialog ---------- */

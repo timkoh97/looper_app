@@ -24,7 +24,7 @@
     <header class="topbar">
       <div class="brand">
         <h1 class="app-title">Pad <span>Looper</span></h1>
-        <span class="app-version">v0.7.0</span> <!-- bump with CHANGELOG.md on each release -->
+        <span class="app-version">v0.7.1</span> <!-- bump with CHANGELOG.md on each release -->
       </div>
       <div class="topbar-right">
         <span id="now-playing" class="now-playing" title="Now playing">—</span>
@@ -36,19 +36,22 @@
 
     <!-- data-open-slider: which slider is expanded in portrait (the other collapses to a button) -->
     <main class="main" data-open-slider="volume">
-      <section class="slider-panel warmth" data-slider="warmth">
-        <button class="panel-toggle" aria-expanded="false" aria-controls="warmth-slider">
-          WARMTH <span id="warmth-toggle-value">Neutral</span>
+      <section class="slider-panel tone" data-slider="tone">
+        <button class="panel-toggle" aria-expanded="false" aria-controls="tone-slider">
+          TONE <span id="tone-toggle-value">Neutral</span>
         </button>
         <div class="panel-body">
-          <small>Warm</small>
-          <div id="warmth-slider" class="v-slider bipolar" role="slider" tabindex="0" aria-label="Warmth"
+          <small>Bright</small>
+          <div id="tone-slider" class="v-slider bipolar" role="slider" tabindex="0" aria-label="Tone"
                aria-valuemin="-100" aria-valuemax="100" aria-orientation="vertical">
             <div class="v-slider-fill"></div>
             <div class="v-slider-thumb"></div>
           </div>
-          <small>Bright</small>
-          <span id="warmth-label" class="slider-label">0</span>
+          <small>Warm</small>
+          <span class="slider-label tone-label">
+            <span id="tone-amount">0</span>
+            <small id="tone-side" class="tone-side"></small>
+          </span>
         </div>
       </section>
 

@@ -1,9 +1,9 @@
 /**
- * warmthEq.js — One-knob tone control: warmth −100 (bright) … 0 (neutral) … +100 (warm).
+ * toneEq.js — One-knob tone control: −100 (warm) … 0 (neutral) … +100 (bright).
  *
  *   input → high-pass → bass shelf → presence bell → treble shelf → low-pass → output
  *
- * Warmth and brightness aren't mirror images: warm darkens (low-pass sweep, softer presence,
+ * Warm and bright aren't mirror images: warm darkens (low-pass sweep, softer presence,
  * more body), while bright adds top end (treble shelf, more presence) and only trims the bass,
  * because cutting bass alone sounds thin rather than bright.
  *
@@ -21,9 +21,9 @@ const BRIGHT = { bassDb: -2, presenceDb: 2, trebleDb: 6 };
 
 /**
  * Builds the filter chain on `ctx`.
- * @returns {{input: AudioNode, output: AudioNode, setWarmth: (warmth: number) => void}}
+ * @returns {{input: AudioNode, output: AudioNode, setTone: (tone: number) => void}}
  */
-export function createWarmthEq(ctx) {
+export function createToneEq(ctx) {
   const filter = (type, frequency, Q = 1) => {
     const node = ctx.createBiquadFilter(); // factory method also works with older webkitAudioContext
     node.type = type;
@@ -40,10 +40,10 @@ export function createWarmthEq(ctx) {
 
   const glide = (param, value) => param.setTargetAtTime(value, ctx.currentTime, SMOOTHING_SEC);
 
-  /** Sets warmth (−100 … +100); every band is flat at 0. */
-  function setWarmth(warmth) {
-    const warm = Math.max(warmth, 0) / 100;
-    const bright = Math.max(-warmth, 0) / 100;
+  /** Sets tone (−100 warm … +100 bright); every band is flat at 0. */
+  function setTone(tone) {
+    const warm = Math.max(-tone, 0) / 100;
+    const bright = Math.max(tone, 0) / 100;
     const nyquist = ctx.sampleRate / 2;
     glide(bass.gain, WARM.bassDb * warm + BRIGHT.bassDb * bright);
     glide(presence.gain, WARM.presenceDb * warm + BRIGHT.presenceDb * bright);
@@ -52,5 +52,5 @@ export function createWarmthEq(ctx) {
     glide(lowpass.frequency, nyquist * (WARM.lowpassEndHz / nyquist) ** warm);
   }
 
-  return { input: highpass, output: lowpass, setWarmth };
+  return { input: highpass, output: lowpass, setTone };
 }

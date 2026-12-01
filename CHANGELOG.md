@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.7.1] – 2026-12-01
+
+### Changed
+
+- **Tone slider (was Warmth):** renamed TONE, and turned the other way up: bright is now at the top and warm at the bottom. The value shows as a number with the side underneath (e.g. 40 / BRIGHT). The sound of each setting is unchanged. If you moved the slider in 0.7.0, it starts back at neutral once.
+- **Smooth collapse (portrait):** switching between the volume and tone sliders now resizes them smoothly over 0.3 s, with the button and slider crossfading. It stays instant if the phone's "reduce motion" setting is on.
+
 ## [0.7.0] – 2026-12-01
 
 ### Added
@@ -140,7 +147,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/timkoh97/looper_app/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/timkoh97/looper_app/compare/v0.6.3...v0.7.0
 [0.6.3]: https://github.com/timkoh97/looper_app/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/timkoh97/looper_app/compare/v0.6.1...v0.6.2

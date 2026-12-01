@@ -4,7 +4,7 @@ Planned work for Pad Looper, grouped by theme. Shipped changes are recorded in [
 
 ## Testing and fixes
 
-Ask testers to report the version shown after the title (e.g. v0.7.0).
+Ask testers to report the version shown after the title (e.g. v0.7.1).
 
 ### Device testing
 
@@ -31,6 +31,7 @@ Ask testers to report the version shown after the title (e.g. v0.7.0).
 
 ### Other checks
 
+- **Tone slider:** so far only heard on iPhone speakers, which can't play the bass changes (warm adds body below 200 Hz; bright trims it). Listen across the range on headphones or AirPods, a laptop or Bluetooth speaker, and the church PA, where the bass changes matter most. Check that warm isn't muddy, bright isn't harsh, and neither end is too weak.
 - **iPhone with AirPods:** one tester found stereo "more scratchy" than mono. Check whether mono sounds cleaner, and whether it happens at lower volume or on other headphones.
 
 ### Fixes
@@ -47,7 +48,7 @@ Ask testers to report the version shown after the title (e.g. v0.7.0).
 - **My own generated pads**
 - **Different versions of pads, e.g. warm, shimmery.** Variations considered:
   - Warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
-  - Warm ↔ bright shipped as the Warmth slider (0.7.0). Movement could be an on/off toggle; shimmer, strings and choir need their own recordings or layers.
+  - Warm ↔ bright shipped as the Tone slider (0.7.0). Movement could be an on/off toggle; shimmer, strings and choir need their own recordings or layers.
   - Start with presets, but store them as layers per key so a mix slider can be added later.
 
 ## Future app
