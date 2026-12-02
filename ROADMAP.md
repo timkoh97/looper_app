@@ -32,7 +32,7 @@ Ask testers to report the version shown after the title (e.g. v0.7.2).
 ### Other checks
 
 - **Tone slider:** so far only heard on iPhone speakers, which can't play the bass changes (warm adds body below 200 Hz; bright trims it). Listen across the range on headphones or AirPods, a laptop or Bluetooth speaker, and the church PA, where the bass changes matter most. Check that warm isn't muddy, bright isn't harsh, and neither end is too weak.
-- **iPhone with AirPods:** one tester found stereo "more scratchy" than mono. Check whether mono sounds cleaner, and whether it happens at lower volume or on other headphones.
+- **iPhone with AirPods:** one tester found stereo "more scratchy" than mono. Check whether mono sounds cleaner, and whether it happens at lower volume or on other headphones. Blind-test WAV, MP3 and mono to tell encoding artefacts from stereo phase issues.
 
 ### Fixes
 
@@ -45,12 +45,27 @@ Ask testers to report the version shown after the title (e.g. v0.7.2).
 
 ## Pads
 
-- **My own generated pads**
-- **AAC instead of MP3** to reduce file sizes for no quality loss
-- **Different versions of pads, e.g. warm, shimmery.** Variations considered:
-  - Warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
-  - Warm ↔ bright shipped as the Tone slider (0.7.0). Movement could be an on/off toggle; shimmer, strings and choir need their own recordings or layers.
-  - Start with presets, but store them as layers per key so a mix slider can be added later.
+Replace the Pixabay pads, which the project's licence doesn't cover, with my own pads rendered in Logic Pro. In order:
+
+- **Prototype one pad:** render one key and test it on the church PA across the tone range before rendering all 12. Listen at the loop join. Check mono at 100% volume and full bright for clipping (mono adds 3 dB).
+- **Bounce checklist:**
+  - Render each key from its own chord: root, fifth and octave, with no third.
+  - 5:00 of steady sound, already fully swelled at 0:00, with no fades or pre-looping.
+  - Slow movement that doesn't repeat, so the loop crossfade doesn't bump or dip.
+  - About −14 LUFS, with peaks below −1 dBTP (lower if mono clips).
+  - Export 24-bit WAV and encode to AAC once.
+- **Retune the tone slider:** its frequencies suit the old pads, which have little sound above 2 kHz. Raise them once the new pads are measured, then re-check loudness and peaks across the range. Don't cut the highs from the renders instead; shimmer needs them.
+- **Render all 12 core pads** and replace the Pixabay set.
+- **Shimmer variant:** a second full set of pads, with a selector to switch sets. Each variant is a complete mix; separate layers would multiply audio players per key.
+  - Variations considered: warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
+  - The Tone slider already covers warm ↔ bright. Shimmer, strings and choir need their own recordings.
+- **AAC instead of MP3:** smaller files for no audible quality loss; 192 kbps cuts the set from 110 MB to about 82 MB. Before switching:
+  - Update the offline code, which assumes MP3 (`audio/mpeg` is hard-coded in `js/offline.js` and `sw.js`).
+  - Encode with `-movflags +faststart`, so the browser knows the length early and the loop check works.
+- **Buffer playback experiment:** on a separate branch, play one key from audio decoded into memory instead of `<audio>` elements. Decoded audio stays in sync, so layers could get a live mix slider.
+  - Keep crossfade looping: hard loop points would need pre-looped files.
+  - Measure decode time on the oldest phone.
+  - Check iPhone background playback without an `<audio>` element.
 
 ## Future app
 
