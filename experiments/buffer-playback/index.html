@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Buffer playback experiment: decoded-AudioBuffer pad player, for timing and memory tests. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pad Looper: buffer playback experiment</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #0f1115; color: #e8eaf0; font: 14px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p { color: #8a90a0; margin: 0 0 12px; }
+    section { background: #181b22; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    button { padding: 12px 0; border: 1px solid #2a2e39; border-radius: 8px; background: #22262f; color: inherit; font: inherit; font-weight: 600; }
+    button.playing { background: #f5b942; color: #111; }
+    button.stop { background: #e5484d; border-color: #e5484d; width: 100%; margin-top: 8px; }
+    label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+    input[type=range] { flex: 1; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+    dt { color: #8a90a0; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    pre { margin: 0; max-height: 180px; overflow: auto; font-size: 12px; color: #8a90a0; white-space: pre-wrap; }
+  </style>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <h1>Buffer playback experiment</h1>
+  <p>Plays pads from audio decoded into memory, not &lt;audio&gt; elements. Measures decode time and memory, and tests loops, layers and background playback.</p>
+
+  <section>
+    <div id="keys" class="keys"></div>
+    <button id="stop" class="stop">STOP</button>
+  </section>
+
+  <section>
+    <label>Loop length
+      <select id="loop-length">
+        <option value="300">5:00 (full file)</option>
+        <option value="150" selected>150 s</option>
+        <option value="60">60 s</option>
+        <option value="30">30 s (to hear the loop join quickly)</option>
+      </select>
+    </label>
+    <label>Key-change crossfade <input id="fade" type="range" min="0" max="10" step="0.5" value="4"> <output id="fade-value">4 s</output></label>
+    <label>Second layer
+      <select id="layer"><option value="">None</option></select>
+    </label>
+    <label>Layer mix <input id="mix" type="range" min="0" max="100" value="50" disabled> <output id="mix-value">50%</output></label>
+    <label><input id="silent-audio" type="checkbox"> Keep a silent &lt;audio&gt; element playing (iPhone background test)</label>
+  </section>
+
+  <section>
+    <dl>
+      <dt>Tap to sound</dt><dd id="stat-latency">–</dd>
+      <dt>Decoded memory</dt><dd id="stat-memory">0 MB</dd>
+      <dt>Next loop join in</dt><dd id="stat-loop">–</dd>
+      <dt>Audio context</dt><dd id="stat-context">not started</dd>
+    </dl>
+    <button id="benchmark" style="width: 100%; margin-top: 8px">Benchmark: decode all 12 keys</button>
+  </section>
+
+  <section><pre id="log"></pre></section>
+</body>
+</html>
