@@ -17,6 +17,7 @@ A web/mobile worship pad player, hosted on GitHub Pages. Tap a key (C–B) to pl
 - **Stereo / mono toggle:** mono combines both channels and sends the result to both speakers.
 - **Offline:** ⚙ → *Download for offline*. Add the app to your home screen so the browser keeps the downloaded pads.
 - **Key highlighting:** the playing key is solid gold; the outgoing key pulses until its fade ends.
+- **Music notes:** in landscape, little 8-bit notes float up between PANIC / STOP and the stereo/mono toggle while a pad plays. They're off if the device's "reduce motion" setting is on.
 
 ## Credits
 
@@ -99,6 +100,7 @@ js/audioEngine.js             voices, fade curves, two-pad limit, looping, panic
 js/toneEq.js                  tone (warm / bright) filter chain
 js/pads.js                    keys, files, loudness matching
 js/ui.js                      keyboard, key highlights and glow, vertical sliders, toast
+js/notes.js                   floating 8-bit music notes (landscape decoration)
 js/settings.js                localStorage settings
 js/offline.js, sw.js          offline download + service worker
 js/mobileSupport.js           wake lock, media session, iOS audio session

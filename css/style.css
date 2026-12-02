@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; }
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "tone keyboard volume panic"
-    "tone keyboard volume ."
+    "tone keyboard volume notes"
     "tone keyboard volume output";
 }
 .side, .sliders { display: contents; }
@@ -83,6 +83,7 @@ button { font: inherit; color: inherit; }
 .volume { grid-area: volume; }
 .panic { grid-area: panic; }
 .output-toggle { grid-area: output; }
+.notes { grid-area: notes; }
 
 /* ---------- Keyboard (landscape: C on the left) ---------- */
 .keyboard { position: relative; display: flex; border-radius: 10px; overflow: hidden; }
@@ -176,6 +177,21 @@ button { font: inherit; color: inherit; }
 .output-toggle .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .output-toggle[data-mode="mono"] .dots i + i { display: none; }
 
+/* ---------- Floating music notes (landscape decoration, js/notes.js) ----------
+ * steps() moves them in small jumps and the sway flips between two positions, for an 8-bit feel. */
+.notes { position: relative; overflow: hidden; pointer-events: none; min-height: 0; }
+.note {
+  position: absolute; bottom: 0; color: var(--accent); opacity: 0;
+  animation: note-rise var(--rise-sec) steps(var(--rise-steps)) forwards;
+}
+.note svg { display: block; animation: note-sway 1.2s steps(1) infinite; }
+@keyframes note-rise {
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--drift-px), var(--rise-px)); }
+}
+@keyframes note-sway { 50% { transform: translateX(3px); } }
+
 /* ---------- Portrait: keyboard rotated 90° anticlockwise ---------- */
 @media (orientation: portrait) {
   .main { grid-template-columns: 1fr 88px; grid-template-rows: 1fr; grid-template-areas: "keyboard side"; }
@@ -195,6 +211,7 @@ button { font: inherit; color: inherit; }
   .main:not([data-open-slider="volume"]) .volume .panel-body,
   .main:not([data-open-slider="tone"]) .tone .panel-body { opacity: 0; visibility: hidden; }
   .settings-button .long-label { display: none; }
+  .notes { display: none; }
   .keyboard { flex-direction: column-reverse; }
   .white {
     border-right: none; border-top: 1px solid #bbb;
@@ -211,6 +228,7 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .slider-panel, .panel-toggle, .panel-body { transition: none; }
+  .notes { display: none; }
 }
 
 /* ---------- Settings dialog ---------- */

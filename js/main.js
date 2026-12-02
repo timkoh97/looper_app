@@ -8,6 +8,7 @@ import { loadSettings, saveSettings } from './settings.js';
 import { registerServiceWorker, countCachedPads, downloadPads } from './offline.js';
 import { renderKeyboard, updateKeyHighlights, glowKey, createVerticalSlider, showToast } from './ui.js';
 import { configureAudioSession, setScreenAwake, initMediaSession, updateMediaSession } from './mobileSupport.js';
+import { createNoteFloater } from './notes.js';
 
 const settings = loadSettings();
 const availablePadFiles = PADS.filter(pad => pad.isAvailable).map(pad => pad.file);
@@ -44,6 +45,7 @@ const elements = {
 };
 
 const engine = new PadEngine({ onStateChange: handleEngineState, onError: handleEngineError });
+const noteFloater = createNoteFloater(document.getElementById('notes'));
 
 /** Applies a setting change, persists it, and refreshes the related UI. */
 function updateSetting(name, value) {
@@ -89,6 +91,7 @@ function handleEngineState(state) {
   elements.nowPlaying.textContent = activePad ? activePad.label : '—';
   if (activePad) lastPlayedPadId = activePad.id;
   setScreenAwake(Boolean(activePad) || state.fadingPadIds.length > 0);
+  noteFloater.setPlaying(Boolean(activePad));
   updateMediaSession(activePad?.label);
 }
 

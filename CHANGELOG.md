@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.8.0] – 2026-12-02
+
+### Added
+
+- **Floating music notes:** in landscape, little 8-bit notes (crotchets, quavers, semiquavers and beamed pairs) drift up and to the right between PANIC / STOP and STEREO while a pad plays. They stop when the pad stops. They're hidden in portrait, and off if the device's "reduce motion" setting is on.
+
 ## [0.7.3] – 2026-12-02
 
 ### Fixed
@@ -163,7 +169,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/timkoh97/looper_app/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/timkoh97/looper_app/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/timkoh97/looper_app/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/timkoh97/looper_app/compare/v0.7.0...v0.7.1
