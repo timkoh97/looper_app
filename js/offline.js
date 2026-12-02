@@ -38,14 +38,17 @@ export async function downloadPads(files, onProgress) {
     if (!(await cache.match(url))) {
       const blob = await fetchWithProgress(url, fraction => onProgress((index + fraction) / files.length));
       await cache.put(url, new Response(blob, {
-        headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(blob.size) },
+        headers: { 'Content-Type': blob.type, 'Content-Length': String(blob.size) },
       }));
     }
     onProgress((index + 1) / files.length);
   }
 }
 
-/** Fetches a file as a Blob, reporting per-file progress (0–1) when the size is known. */
+/**
+ * Fetches a file as a Blob typed with the server's Content-Type (e.g. audio/mpeg, audio/mp4),
+ * reporting per-file progress (0–1) when the size is known.
+ */
 async function fetchWithProgress(url, onProgress) {
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Download failed (${response.status}) for ${url}`);
@@ -62,5 +65,5 @@ async function fetchWithProgress(url, onProgress) {
     loadedBytes += value.length;
     onProgress(Math.min(loadedBytes / totalBytes, 1));
   }
-  return new Blob(chunks, { type: 'audio/mpeg' });
+  return new Blob(chunks, { type: response.headers.get('Content-Type') ?? '' });
 }

@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.7.3] – 2026-12-02
+
+### Fixed
+
+- **Stale docs pages:** pages outside the app, such as the tone EQ chart in `docs/`, could show an old version in Chrome after an update. The offline cache now only stores the app itself, so other pages always load fresh.
+
+### Changed
+
+- **Offline pads keep their file type:** downloaded pads are stored and played back with the type the server gives them, instead of always being treated as MP3. This prepares for switching the pads to AAC.
+
 ## [0.7.2] – 2026-12-01
 
 ### Fixed
@@ -153,7 +163,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/timkoh97/looper_app/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/timkoh97/looper_app/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/timkoh97/looper_app/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/timkoh97/looper_app/compare/v0.6.3...v0.7.0

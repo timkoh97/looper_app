@@ -4,7 +4,7 @@ Planned work for Pad Looper, grouped by theme. Shipped changes are recorded in [
 
 ## Testing and fixes
 
-Ask testers to report the version shown after the title (e.g. v0.7.2).
+Ask testers to report the version shown after the title (e.g. v0.7.3).
 
 ### Device testing
 
@@ -59,9 +59,7 @@ Replace the Pixabay pads, which the project's licence doesn't cover, with my own
 - **Shimmer variant:** a second full set of pads, with a selector to switch sets. Each variant is a complete mix; separate layers would multiply audio players per key.
   - Variations considered: warm, bright / airy, shimmer, strings, choir, dark / cinematic, textured / evolving.
   - The Tone slider already covers warm ↔ bright. Shimmer, strings and choir need their own recordings.
-- **AAC instead of MP3:** smaller files for no audible quality loss; 192 kbps cuts the set from 110 MB to about 82 MB. Before switching:
-  - Update the offline code, which assumes MP3 (`audio/mpeg` is hard-coded in `js/offline.js` and `sw.js`).
-  - Encode with `-movflags +faststart`, so the browser knows the length early and the loop check works.
+- **AAC instead of MP3:** smaller files for no audible quality loss; 192 kbps cuts the set from 110 MB to about 82 MB. The offline code is ready (0.7.3). Encode `.m4a` with `-movflags +faststart`, so the browser knows the length early and the loop check works, then update the file extension in `js/pads.js`.
 - **Buffer playback experiment:** on a separate branch, play one key from audio decoded into memory instead of `<audio>` elements. Decoded audio stays in sync, so layers could get a live mix slider.
   - Keep crossfade looping: hard loop points would need pre-looped files.
   - Measure decode time on the oldest phone.

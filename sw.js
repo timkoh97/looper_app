@@ -3,11 +3,12 @@
  * - App shell: served from cache immediately, refreshed from the network in the background.
  * - Pads: served from the pad cache when downloaded (with HTTP Range support, which Safari
  *   requires for audio), otherwise passed through to the network.
+ * - Anything else (e.g. docs/) is left to the network, so it's never served stale.
  *
  * Bump SHELL_CACHE's version when shipping app changes so old shells are cleared.
  */
 
-const SHELL_CACHE = 'pad-looper-shell-v24';
+const SHELL_CACHE = 'pad-looper-shell-v25';
 const PAD_CACHE = 'pad-looper-pads-v1'; // must match PAD_CACHE_NAME in js/offline.js
 
 const SHELL_FILES = [
@@ -29,6 +30,8 @@ const SHELL_FILES = [
   'icons/apple-touch-icon.png',
   'icons/artwork-512.png',
 ];
+// Absolute URLs (without query) the shell cache answers for
+const SHELL_URLS = new Set(SHELL_FILES.map(file => new URL(file, self.registration.scope).href));
 
 self.addEventListener('install', event => {
   // cache: 'reload' bypasses the browser's HTTP cache (GitHub Pages allows 10 min), so a new
@@ -51,15 +54,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.includes('/pads/')) event.respondWith(servePad(event.request));
-  else event.respondWith(serveShell(event));
+  else if (SHELL_URLS.has(url.origin + url.pathname)) event.respondWith(serveShell(event));
 });
 
 /** Stale-while-revalidate: instant from cache (works offline), updated for next launch. */
 async function serveShell(event) {
   const { request } = event;
   const cache = await caches.open(SHELL_CACHE);
-  const cached = await cache.match(request, { ignoreSearch: true })
-    || (request.mode === 'navigate' ? await cache.match('./') : undefined);
+  const cached = await cache.match(request, { ignoreSearch: true });
   // 'no-cache' revalidates with the server instead of trusting the HTTP cache. A new Request is
   // built from the URL because navigation requests can't be copied with options.
   const refresh = fetch(new Request(request.url, { cache: 'no-cache' }))
@@ -96,7 +98,7 @@ async function servePad(request) {
     status: 206,
     statusText: 'Partial Content',
     headers: {
-      'Content-Type': 'audio/mpeg',
+      'Content-Type': cached.headers.get('Content-Type') || blob.type, // as stored by offline.js
       'Content-Range': `bytes ${start}-${end}/${blob.size}`,
       'Content-Length': String(end - start + 1),
       'Accept-Ranges': 'bytes',
