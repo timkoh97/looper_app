@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Nothing yet.
 
+## [0.9.0] – 2026-12-03
+
+### Changed
+
+- **Corner radii:** corners now follow one small scale (4, 8 and 12 px, plus fully rounded slider tracks and thumbs) instead of eight separate values.
+- **Stereo / mono icon:** stereo now shows two overlapping outline circles and mono a single circle; the circles slide together when you switch. The button no longer has an outline.
+- **Colours:** the accent is now orange `#FFA500` (was gold) and PANIC / STOP is deep red `#C8102E`, so the two are easier to tell apart. The app icon's middle key is orange to match.
+- **Settings button:** shaded like the other buttons, with no outline, and the ⚙ cog is replaced by a line icon of two crossing fade curves that travel left like a wave when pressed.
+- **Closing Settings:** the ✕ is replaced by a "Done" button.
+
+### Removed
+
+- **Now-playing badge:** the key name in the top bar is gone; the lit key on the keyboard already shows what's playing.
+- **"Thank you!" in the credits:** the Pixabay credit line now ends at the credit itself.
+
 ## [0.8.0] – 2026-12-02
 
 ### Added
@@ -169,7 +184,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/timkoh97/looper_app/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/timkoh97/looper_app/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/timkoh97/looper_app/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/timkoh97/looper_app/compare/v0.7.1...v0.7.2

@@ -11,11 +11,17 @@
   --border: #2a2e39;
   --text: #e8eaf0;
   --muted: #8a90a0;
-  --accent: #f5b942;
-  --accent-dim: #b8914a;
+  --accent: #ffa500;
+  --accent-dim: #b87d1f;
   --white-key: #f4f4f2;
   --black-key: #1c1f26;
-  --danger: #e5484d;
+  --raised: #2c313d; /* slider tracks, disabled buttons, toast */
+  --danger: #c8102e;
+  /* Corner radius scale: sm for keys and tracks, md for buttons, lg for panels; full for capsules */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
 }
 
 * { box-sizing: border-box; }
@@ -54,15 +60,17 @@ button { font: inherit; color: inherit; }
 .app-title span { color: var(--accent); }
 .brand { display: flex; align-items: baseline; gap: 6px; }
 .app-version { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.topbar-right { display: flex; align-items: center; gap: 8px; }
-.now-playing {
-  min-width: 48px; padding: 3px 10px; border-radius: 999px; text-align: center;
-  background: #2a2414; color: var(--accent); font-weight: 700;
-}
 .settings-button {
-  background: none; border: 1px solid var(--border); border-radius: 8px;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--panel); border: none; border-radius: var(--radius-md);
   padding: 4px 10px; font-size: 12px; cursor: pointer;
 }
+/* Crossfade icon: 1.5 px strokes to match the output icon. The curves are two longer opposite waves
+ * seen through a clip window centred on the icon. On press the waves travel left by half a
+ * wavelength (12 units), so the curves swap places and the icon ends looking as it started. */
+.crossfade-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.crossfade-icon.travelling .wave { animation: wave-travel .5s ease-in-out; }
+@keyframes wave-travel { to { transform: translateX(-12px); } }
 
 /* ---------- Layout grid ----------
  * Landscape: tone | keyboard | volume | PANIC / STOP (top) and output toggle (bottom) at the screen edge.
@@ -86,7 +94,7 @@ button { font: inherit; color: inherit; }
 .notes { grid-area: notes; }
 
 /* ---------- Keyboard (landscape: C on the left) ---------- */
-.keyboard { position: relative; display: flex; border-radius: 10px; overflow: hidden; }
+.keyboard { position: relative; display: flex; border-radius: var(--radius-lg); overflow: hidden; }
 .key {
   border: none; cursor: pointer; font-weight: 600;
   display: flex; justify-content: center; align-items: flex-end; padding: 10px;
@@ -104,20 +112,20 @@ button { font: inherit; color: inherit; }
   --key-rest: var(--black-key); --key-rest-text: #ddd;
   position: absolute; z-index: 2; background: var(--key-rest); color: var(--key-rest-text); font-size: 13px;
   top: 0; height: 60%; width: 8%; left: calc(var(--pos) * 100% / 7 - 4%);
-  border-radius: 0 0 3px 3px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
 }
 .key.unavailable { cursor: not-allowed; }
 .white.unavailable { background: #c9c9c6; color: #888; }
 .black.unavailable { background: #3a3e48; color: #777; }
 
 .key.active { background: var(--accent); color: #000; }
-/* Outgoing key pulses between dim gold and its normal look (opaque, so nothing shows through) */
+/* Outgoing key pulses between dim orange and its normal look (opaque, so nothing shows through) */
 .key.fading { animation: fade-pulse .8s ease-in-out infinite alternate; }
 @keyframes fade-pulse {
   from { background-color: var(--accent-dim); color: #000; }
   to   { background-color: var(--key-rest); color: var(--key-rest-text); }
 }
-/* Ignored tap (two pads already crossfading): gold glow fading slowly back to the key's current look */
+/* Ignored tap (two pads already crossfading): orange glow fading slowly back to the key's current look */
 .key.ignored { animation: ignored-glow .9s ease-out; }
 @keyframes ignored-glow {
   from { background-color: var(--accent); color: #000; }
@@ -125,14 +133,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Side controls ---------- */
 .panic {
-  height: 72px; border: none; border-radius: 12px; cursor: pointer;
+  height: 72px; border: none; border-radius: var(--radius-lg); cursor: pointer;
   background: var(--danger); color: #fff; font-weight: 800; letter-spacing: 1px; font-size: 15px; line-height: 1.2;
 }
 .panic:active { filter: brightness(.8); }
 
 /* Slider panels: the body (label, slider, value) shows in landscape; in portrait one panel
  * collapses to its toggle button (see media query). */
-.slider-panel { min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-radius: 12px; }
+.slider-panel { min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-radius: var(--radius-lg); }
 .panel-toggle {
   display: none; width: 100%; height: 52px; border: none; background: none; cursor: pointer;
   font-size: 12px; font-weight: 700; letter-spacing: 1px;
@@ -153,29 +161,31 @@ button { font: inherit; color: inherit; }
   display: flex; justify-content: center; outline: none;
 }
 .v-slider::before { /* track */
-  content: ""; position: absolute; top: 0; bottom: 0; width: 8px; border-radius: 4px; background: #2c313d;
+  content: ""; position: absolute; top: 0; bottom: 0; width: 8px; border-radius: var(--radius-full); background: var(--raised);
 }
 .v-slider-fill { /* from the bottom, or from the centre on a bipolar slider; set by ui.js */
-  position: absolute; width: 8px; border-radius: 4px; background: var(--accent);
+  position: absolute; width: 8px; border-radius: var(--radius-full); background: var(--accent);
   bottom: calc(var(--fill-start) * 100%); height: calc(var(--fill-size) * 100%);
 }
 .v-slider.bipolar::after { /* centre (neutral) mark */
   content: ""; position: absolute; top: 50%; width: 20px; height: 2px; background: var(--muted); transform: translateY(-50%);
 }
 .v-slider-thumb {
-  position: absolute; z-index: 1; width: 32px; height: 14px; border-radius: 7px; background: var(--text);
+  position: absolute; z-index: 1; width: 32px; height: 14px; border-radius: var(--radius-full); background: var(--text);
   bottom: calc(var(--value) * 100%); transform: translateY(50%);
 }
 .v-slider:focus-visible .v-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .output-toggle {
-  height: 52px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer;
+  height: 52px; border: none; border-radius: var(--radius-lg); cursor: pointer;
   background: var(--panel); font-size: 12px; font-weight: 700; letter-spacing: 1px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
 }
-.output-toggle .dots { display: flex; gap: 5px; }
-.output-toggle .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.output-toggle[data-mode="mono"] .dots i + i { display: none; }
+/* Output icon: two overlapping outline circles (stereo) slide together into one (mono) */
+.output-icon { display: block; width: 20px; height: 12px; color: var(--accent); }
+.output-icon circle { fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .2s ease-in-out; }
+.output-toggle[data-mode="mono"] .output-icon .left { transform: translateX(3px); }
+.output-toggle[data-mode="mono"] .output-icon .right { transform: translateX(-3px); }
 
 /* ---------- Floating music notes (landscape decoration, js/notes.js) ----------
  * steps() moves them in small jumps and the sway flips between two positions, for an 8-bit feel. */
@@ -220,27 +230,28 @@ button { font: inherit; color: inherit; }
   .white:last-child { border-top: none; }
   .black {
     top: auto; left: 0; width: 60%; height: 8%; bottom: calc(var(--pos) * 100% / 7 - 4%);
-    border-radius: 0 3px 3px 0; justify-content: flex-end; align-items: center;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0; justify-content: flex-end; align-items: center;
   }
   .key-label { flex-direction: row; }
   .key-label .sep { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slider-panel, .panel-toggle, .panel-body { transition: none; }
+  .slider-panel, .panel-toggle, .panel-body, .output-icon circle { transition: none; }
   .notes { display: none; }
+  .crossfade-icon.travelling .wave { animation: none; }
 }
 
 /* ---------- Settings dialog ---------- */
 .settings-dialog {
   width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
-  background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 0;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0;
 }
 .settings-dialog::backdrop { background: #000a; }
 .settings-dialog form { padding: 16px 18px 8px; }
 .dialog-header { display: flex; justify-content: space-between; align-items: center; }
 .dialog-header h2 { margin: 0; font-size: 18px; }
-.close-button { background: none; border: none; font-size: 18px; cursor: pointer; padding: 4px 8px; }
+.close-button { background: none; border: none; cursor: pointer; padding: 4px 8px; font-size: 14px; font-weight: 700; color: var(--accent); }
 .settings-dialog section { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 12px; }
 .settings-dialog h3 { margin: 0 0 6px; font-size: 14px; }
 .settings-dialog label { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
@@ -249,15 +260,15 @@ button { font: inherit; color: inherit; }
 .settings-dialog a { color: var(--accent); }
 .hint { color: var(--muted); font-size: 12px; margin: 4px 0; }
 .primary-button {
-  width: 100%; padding: 10px; margin-top: 6px; border: none; border-radius: 10px; cursor: pointer;
+  width: 100%; padding: 10px; margin-top: 6px; border: none; border-radius: var(--radius-md); cursor: pointer;
   background: var(--accent); color: #000; font-weight: 700;
 }
-.primary-button:disabled { background: #2c313d; color: var(--muted); cursor: default; }
+.primary-button:disabled { background: var(--raised); color: var(--muted); cursor: default; }
 
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  background: #2c313d; color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 14px;
+  background: var(--raised); color: var(--text); padding: 10px 16px; border-radius: var(--radius-md); font-size: 14px;
   opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100vw - 32px); text-align: center;
 }
 .toast.visible { opacity: 1; }

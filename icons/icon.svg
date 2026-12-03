@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Pad Looper icon: flat C–E keyboard (C, D, E + C♯, D♯) with D lit gold (active) -->
+  <!-- Pad Looper icon: flat C–E keyboard (C, D, E + C♯, D♯) with D lit orange (active) -->
   <rect width="512" height="512" rx="96" fill="#0f1115"/>
   <rect x="108" y="128" width="88" height="256" rx="6" fill="#f4f4f2"/>
-  <rect x="212" y="128" width="88" height="256" rx="6" fill="#f5b942"/>
+  <rect x="212" y="128" width="88" height="256" rx="6" fill="#ffa500"/>
   <rect x="316" y="128" width="88" height="256" rx="6" fill="#f4f4f2"/>
   <rect x="178" y="128" width="52" height="150" rx="4" fill="#1c1f26"/>
   <rect x="282" y="128" width="52" height="150" rx="4" fill="#1c1f26"/>

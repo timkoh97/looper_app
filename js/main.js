@@ -6,7 +6,7 @@ import { PADS, findPad } from './pads.js';
 import { PadEngine } from './audioEngine.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { registerServiceWorker, countCachedPads, downloadPads } from './offline.js';
-import { renderKeyboard, updateKeyHighlights, glowKey, createVerticalSlider, showToast } from './ui.js';
+import { renderKeyboard, updateKeyHighlights, glowKey, replayAnimation, createVerticalSlider, showToast } from './ui.js';
 import { configureAudioSession, setScreenAwake, initMediaSession, updateMediaSession } from './mobileSupport.js';
 import { createNoteFloater } from './notes.js';
 
@@ -23,7 +23,6 @@ const describeTone = tone => (tone === 0 ? 'Neutral' : `${toneSide(tone)} ${Math
 const elements = {
   main: document.querySelector('.main'),
   keyboard: document.getElementById('keyboard'),
-  nowPlaying: document.getElementById('now-playing'),
   panic: document.getElementById('panic'),
   volumeSlider: document.getElementById('volume-slider'),
   volumeLabel: document.getElementById('volume-label'),
@@ -88,7 +87,6 @@ function handleKeyTap(pad) {
 function handleEngineState(state) {
   updateKeyHighlights(elements.keyboard, state);
   const activePad = state.activePadId && findPad(state.activePadId);
-  elements.nowPlaying.textContent = activePad ? activePad.label : '—';
   if (activePad) lastPlayedPadId = activePad.id;
   setScreenAwake(Boolean(activePad) || state.fadingPadIds.length > 0);
   noteFloater.setPlaying(Boolean(activePad));
@@ -161,6 +159,10 @@ function wireControls() {
     updateSetting('outputMode', mode);
   });
 
+  // Curves travel left like a wave on press (pointerdown, so it starts before the dialog covers the button)
+  elements.settingsButton.addEventListener('pointerdown', () => {
+    replayAnimation(elements.settingsButton.querySelector('.crossfade-icon'), 'travelling');
+  });
   elements.settingsButton.addEventListener('click', () => {
     refreshOfflineStatus();
     elements.settingsDialog.showModal();

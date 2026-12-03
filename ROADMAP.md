@@ -27,7 +27,7 @@ Ask testers to report the version shown after the title (e.g. v0.8.0).
 | Mac | Firefox | – | – | – | – | – | |
 | Mac | Edge | – | – | – | – | – | |
 
-✓ works · ✗ fails · – not tested yet. **Rapid taps:** tap several keys during a crossfade; the third should be ignored with a gold glow (two-pad limit, 0.4.0). **Loop join:** let a pad play past 5:00 and listen for a gap or jump.
+✓ works · ✗ fails · – not tested yet. **Rapid taps:** tap several keys during a crossfade; the third should be ignored with an orange glow (two-pad limit, 0.4.0). **Loop join:** let a pad play past 5:00 and listen for a gap or jump.
 
 ### Other checks
 
@@ -42,6 +42,8 @@ Ask testers to report the version shown after the title (e.g. v0.8.0).
 ## Design
 
 - **Visual updates**
+- **Fallback colour pair:** if orange `#FFA500` / deep red `#C8102E` doesn't work out, the previous gold `#f5b942` (fade `#b8914a`) with crimson `#D90429` for PANIC / STOP is the backup.
+- **Faders icon for settings:** three vertical faders with knobs, as a settings icon once there are more settings than crossfade. Held back for now because it could be confused with the tone and volume sliders.
 
 ## Features
 

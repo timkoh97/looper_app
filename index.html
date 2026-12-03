@@ -24,14 +24,15 @@
     <header class="topbar">
       <div class="brand">
         <h1 class="app-title">Pad <span>Looper</span></h1>
-        <span class="app-version">v0.8.0</span> <!-- bump with CHANGELOG.md on each release -->
+        <span class="app-version">v0.9.0</span> <!-- bump with CHANGELOG.md on each release -->
       </div>
-      <div class="topbar-right">
-        <span id="now-playing" class="now-playing" title="Now playing">—</span>
-        <button id="settings-button" class="settings-button" aria-label="Settings">
-          ⚙ <span class="long-label">Crossfade </span><span id="settings-crossfade-label">4 s</span>
-        </button>
-      </div>
+      <button id="settings-button" class="settings-button" aria-label="Settings">
+        <svg class="crossfade-icon" viewBox="1 1 14 14" aria-hidden="true">
+          <clipPath id="crossfade-window"><rect x="1.25" y="1" width="13.5" height="14"/></clipPath>
+          <g clip-path="url(#crossfade-window)"><path class="wave" d="M-10 3C-6 3 -2 13 2 13C6 13 10 3 14 3C18 3 22 13 26 13M-10 13C-6 13 -2 3 2 3C6 3 10 13 14 13C18 13 22 3 26 3"/></g>
+        </svg>
+        <span><span class="long-label">Crossfade </span><span id="settings-crossfade-label">4 s</span></span>
+      </button>
     </header>
 
     <!-- data-open-slider: which slider is expanded in portrait (the other collapses to a button) -->
@@ -78,7 +79,9 @@
           </section>
         </div>
         <button id="output-toggle" class="output-toggle" data-mode="stereo">
-          <span class="dots"><i></i><i></i></span>
+          <svg class="output-icon" viewBox="0 0 20 12" aria-hidden="true">
+            <circle class="left" cx="7" cy="6" r="5"/><circle class="right" cx="13" cy="6" r="5"/>
+          </svg>
           <span class="mode-label">STEREO</span>
         </button>
       </aside>
@@ -89,7 +92,7 @@
     <form method="dialog">
       <header class="dialog-header">
         <h2>Settings</h2>
-        <button class="close-button" aria-label="Close">✕</button>
+        <button class="close-button">Done</button>
       </header>
 
       <section>
@@ -108,7 +111,7 @@
 
       <section>
         <h3>Credits</h3>
-        <p class="hint">Pads by <a href="https://pixabay.com/users/arisen_worship-49256057" target="_blank" rel="noopener">Arisen Worship</a> on Pixabay. Thank you!</p>
+        <p class="hint">Pads by <a href="https://pixabay.com/users/arisen_worship-49256057" target="_blank" rel="noopener">Arisen Worship</a> on Pixabay.</p>
         <p class="hint">Pad Looper © 2026 Tim Koh, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Free to share with credit; not for sale.</p>
       </section>
     </form>
