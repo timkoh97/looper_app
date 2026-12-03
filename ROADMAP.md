@@ -69,7 +69,7 @@ Replace the Pixabay pads, which the project's licence doesn't cover, with my own
 - **Buffer playback experiment:** on a separate branch, play one key from audio decoded into memory instead of `<audio>` elements. Decoded audio stays in sync, so layers could get a live mix slider.
   - Keep crossfade looping: hard loop points would need pre-looped files.
   - Measure decode time on the oldest phone.
-  - Check iPhone background playback without an `<audio>` element.
+  - ~~Check iPhone background playback without an `<audio>` element.~~ Tested (iPhone Safari): the audio context is interrupted on lock or hide, even with a silent `<audio>` element playing. The web app can't use buffer playback; see [the experiment README](experiments/buffer-playback/README.md).
   - If decoding is too slow for a cold key change, decode the likely next keys ahead of time (the fourth and fifth above the current key) and start the core layer first. Holding all 12 keys decoded isn't viable for memory.
 
 ## Future app
