@@ -54,6 +54,12 @@ Replace the Pixabay pads, which the project's licence doesn't cover, with my own
   - Slow movement that doesn't repeat, so the loop crossfade doesn't bump or dip.
   - About −14 LUFS, with peaks below −1 dBTP (lower if mono clips).
   - Export 24-bit WAV and encode to AAC once.
+- **Sound design starting point** (general advice, not yet tried):
+  - Alchemy pad with two layered sources and slow, unsynced LFOs (10–30 s) on filter and detune.
+  - Low-pass around 2–4 kHz with no resonance peak; high-pass around 150–200 Hz and a gentle cut around 300–500 Hz to keep it clear of the band.
+  - ChromaVerb with 6–10 s decay, 30–60 ms pre-delay and high-frequency damping; for shimmer, a +12 semitone shift on a low send.
+  - Check in mono as you go; wide chorus or shimmer can thin out or phase in mono.
+  - Render each key from its own MIDI chord rather than pitch-shifting one file, which changes the formants.
 - **Retune the tone slider:** its frequencies suit the old pads, which have little sound above 2 kHz. Raise them once the new pads are measured, then re-check loudness and peaks across the range. Don't cut the highs from the renders instead; shimmer needs them.
 - **Render all 12 core pads** and replace the Pixabay set.
 - **Shimmer variant:** a second full set of pads, with a selector to switch sets. Each variant is a complete mix; separate layers would multiply audio players per key.
@@ -64,6 +70,7 @@ Replace the Pixabay pads, which the project's licence doesn't cover, with my own
   - Keep crossfade looping: hard loop points would need pre-looped files.
   - Measure decode time on the oldest phone.
   - Check iPhone background playback without an `<audio>` element.
+  - If decoding is too slow for a cold key change, decode the likely next keys ahead of time (the fourth and fifth above the current key) and start the core layer first. Holding all 12 keys decoded isn't viable for memory.
 
 ## Future app
 
