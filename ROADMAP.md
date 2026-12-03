@@ -43,6 +43,13 @@ Ask testers to report the version shown after the title (e.g. v0.8.0).
 
 - **Visual updates**
 
+## Features
+
+- **Reverb slider:** a wet/dry slider like the tone slider, from dry to spacious. In the web app, a `ConvolverNode` with a generated impulse response would sit on a send after the master gain. Challenges:
+  - **Already wet:** the current pads have their reverb baked in, and it can't be removed in the app, so the slider could only add more. Render the new pads drier (or as separate dry and reverb files, if a future engine can sync layers) so the slider has a real dry end.
+  - **Level and clipping:** the wet signal adds loudness, so the dry level should drop as the wet rises. Re-check mono at full bright.
+  - **PANIC / STOP:** the tail rings on after the pads stop, so PANIC must mute the wet path too.
+
 ## Pads
 
 Replace the Pixabay pads, which the project's licence doesn't cover, with my own pads rendered in Logic Pro. In order:
