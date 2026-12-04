@@ -5,7 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **Black and grey theme:** the navy and dark-blue palette is now a black background with neutral grey buttons, panels and sliders. The status bar, splash screen, app icon and buffer-playback experiment page are black to match. The orange accent and red PANIC / STOP are unchanged.
 
 ## [0.9.0] – 2026-12-03
 
