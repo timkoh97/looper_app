@@ -42,8 +42,9 @@ Ask testers to report the version shown after the title (e.g. v0.8.0).
 ## Design
 
 - **Visual updates**
-- **Fallback colour pair:** if orange `#FFA500` / deep red `#C8102E` doesn't work out, the previous gold `#f5b942` (fade `#b8914a`) with crimson `#D90429` for PANIC / STOP is the backup.
-- **Colour scheme update**: recolour background black with grey buttons, moving the palette away from navy and dark blues
+- **Fallback palette:** if the new colours don't work out, the previous ones are the backup:
+  - **Accent pair:** orange `#FFA500` / deep red `#C8102E` replaced gold `#f5b942` (fade `#b8914a`) with crimson `#D90429` for PANIC / STOP.
+  - **Navy theme:** background `#0f1115` (also the status bar and app icon), panels `#181b22`, borders `#2a2e39`, text `#e8eaf0`, muted text `#8a90a0`, black keys `#1c1f26`, slider tracks `#2c313d`. Replaced by black and grey.
 - **Separate settings from crossfade:** give settings and crossfade separate buttons.
 - **Faders icon for settings:** three vertical faders with knobs, as a settings icon once there are more settings than crossfade. Held back for now because it could be confused with the tone and volume sliders.
 

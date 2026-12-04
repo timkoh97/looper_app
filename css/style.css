@@ -6,16 +6,16 @@
 
 :root {
   color-scheme: dark; /* page is dark by design; stops browser auto-dark from inverting colours */
-  --bg: #0f1115;
-  --panel: #181b22;
-  --border: #2a2e39;
-  --text: #e8eaf0;
-  --muted: #8a90a0;
+  --bg: #000000;
+  --panel: #232323;
+  --border: #2e2e2e;
+  --text: #ececec;
+  --muted: #8c8c8c;
   --accent: #ffa500;
   --accent-dim: #b87d1f;
   --white-key: #f4f4f2;
-  --black-key: #1c1f26;
-  --raised: #2c313d; /* slider tracks, disabled buttons, toast */
+  --black-key: #1a1a1a;
+  --raised: #3a3a3a; /* slider tracks, disabled buttons, toast */
   --danger: #c8102e;
   /* Corner radius scale: sm for keys and tracks, md for buttons, lg for panels; full for capsules */
   --radius-sm: 4px;
@@ -113,6 +113,7 @@ button { font: inherit; color: inherit; }
   position: absolute; z-index: 2; background: var(--key-rest); color: var(--key-rest-text); font-size: 13px;
   top: 0; height: 60%; width: 8%; left: calc(var(--pos) * 100% / 7 - 4%);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  outline: 1px solid var(--raised); /* keeps black keys visible against the black page */
 }
 .key.unavailable { cursor: not-allowed; }
 .white.unavailable { background: #c9c9c6; color: #888; }
