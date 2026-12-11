@@ -3,6 +3,8 @@
  * Layout (landscape vs rotated portrait) is handled purely in CSS.
  */
 
+import { shownColours, isPulsing, startPulse, stopPulse, glow } from './keyAnimations.js';
+
 /**
  * Renders the 12 keys into `container`.
  * @param {HTMLElement} container
@@ -26,13 +28,22 @@ export function renderKeyboard(container, pads, onKeyTap) {
   }
 }
 
-/** Highlights the active key and marks keys still fading out. */
+/**
+ * Highlights the active key and pulses keys still fading out. A key tapped back to while fading
+ * snaps straight to the active orange, as feedback for the tap.
+ */
 export function updateKeyHighlights(container, { activePadId, fadingPadIds }) {
   for (const key of container.querySelectorAll('.key')) {
     const padId = key.dataset.padId;
-    key.classList.toggle('active', padId === activePadId);
-    key.classList.toggle('fading', fadingPadIds.includes(padId));
-    key.setAttribute('aria-pressed', String(padId === activePadId));
+    const isActive = padId === activePadId;
+    const isFading = fadingPadIds.includes(padId);
+    // Read before the classes change, so the pulse starts or ends on the colour shown until now
+    const fromColours = isFading !== isPulsing(key) ? shownColours(key) : null;
+    key.classList.toggle('active', isActive);
+    key.setAttribute('aria-pressed', String(isActive));
+    if (!fromColours) continue;
+    if (isFading) startPulse(key, fromColours);
+    else stopPulse(key, fromColours, { shouldEase: !isActive });
   }
 }
 
@@ -47,7 +58,7 @@ export function replayAnimation(element, className) {
 /** Briefly glows a key orange to show its tap was ignored. */
 export function glowKey(container, padId) {
   const key = container.querySelector(`.key[data-pad-id="${padId}"]`);
-  if (key) replayAnimation(key, 'ignored');
+  if (key) glow(key);
 }
 
 /**

@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.10.1] – 2026-12-11
+
+### Fixed
+
+- **Jumpy fading key:** when you change key, the old key now eases from orange into its pulse, and eases back to its normal colour when the fade ends, instead of jumping at both ends. It also no longer flashes back to its normal colour while the new pad loads. A key whose tap is ignored glows orange and fades back into the pulse, instead of restarting it.
+
 ## [0.10.0] – 2026-12-11
 
 > **Released late:** these changes reached the live app on 2026-12-04 (PR #1) and 2026-12-11 (PR #2), but the app kept showing v0.9.0 because neither PR bumped the version. This entry gives them their own number. Nothing else changed in this release apart from the version label. To stop it happening again, every merge to `main` now has to be a release (see *Releasing* in the README).
@@ -190,7 +196,8 @@ First release.
 - **Pads:** 12 pads by [Arisen Worship](https://pixabay.com/users/arisen_worship-49256057), used under the Pixabay Content License. Each is a 5-minute fade-free section (1:00–6:00 of the original), cut without re-encoding, and the app evens out their loudness.
 - **Design:** flat, with no shadows or glows.
 
-[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/timkoh97/looper_app/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/timkoh97/looper_app/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/timkoh97/looper_app/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/timkoh97/looper_app/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/timkoh97/looper_app/compare/v0.7.3...v0.8.0

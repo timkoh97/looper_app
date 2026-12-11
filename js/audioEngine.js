@@ -367,8 +367,10 @@ export class PadEngine {
   }
 
   #emitState() {
+    // An outgoing pad counts as fading from the moment it stops being active, including while
+    // it plays on at full volume until the new pad has loaded, so its key never flickers to rest.
     const fadingPadIds = this.voices
-      .filter(v => v.role === 'fadingOut' && v.pad.id !== this.activePadId)
+      .filter(v => (v.role === 'active' || v.role === 'fadingOut') && v.pad.id !== this.activePadId)
       .map(v => v.pad.id);
     this.onStateChange({ activePadId: this.activePadId, fadingPadIds: [...new Set(fadingPadIds)] });
   }

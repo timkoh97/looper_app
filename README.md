@@ -101,7 +101,8 @@ js/main.js                    wiring
 js/audioEngine.js             voices, fade curves, two-pad limit, looping, panic, stereo/mono
 js/toneEq.js                  tone (warm / bright) filter chain
 js/pads.js                    keys, files, loudness matching
-js/ui.js                      keyboard, key highlights and animations, vertical sliders, toast
+js/ui.js                      keyboard, key highlights, vertical sliders, toast
+js/keyAnimations.js           fading-key pulse and ignored-tap glow (Web Animations API)
 js/notes.js                   floating 8-bit music notes (landscape decoration)
 js/settings.js                localStorage settings
 js/offline.js, sw.js          offline download + service worker
