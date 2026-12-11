@@ -9,7 +9,7 @@ A web/mobile worship pad player, hosted on GitHub Pages. Tap a key (C–B) to pl
 - **12 keys**, played on a piano-style keyboard. On a phone held upright, the keyboard is turned 90° anticlockwise.
 - **Layout:** in landscape, the tone slider sits left of the keyboard and the volume slider runs the full height on the right, with PANIC / STOP and the stereo/mono toggle at the screen edge. In portrait, they're stacked in one column, with one slider open at a time; tap VOLUME or TONE to switch, and the sliders resize smoothly.
 - **Seamless looping:** near the end of a pad, it crossfades into a fresh copy of itself.
-- **Crossfades:** changing key crossfades between pads on skewed S-curves: the old pad drops away early and the new one arrives late, so the sound dips by about 14 dB mid-crossfade to mark the change. Starting from silence fades in on a plain S-curve. The length is set with the Crossfade button at the top right (0–20 s, default 4 s). Tapping the playing key fades it out.
+- **Crossfades:** changing key crossfades between pads on skewed S-curves: the old pad drops away early and the new one arrives late, so the sound dips by about 14 dB mid-crossfade to mark the change. Starting from silence fades in on a plain S-curve. The length is set with the Crossfade button at the top right (1–20 s, default 4 s). Tapping the playing key fades it out.
 - **Two-pad limit:** while two pads are crossfading, other key taps are ignored and the key glows orange briefly. PANIC / STOP still works.
 - **PANIC / STOP:** cuts all sound immediately, with a 50 ms fade to avoid a click.
 - **Volume:** 0–100%. Changes only when you drag, so a stray tap can't jump it.
@@ -73,12 +73,14 @@ Pads by **[Arisen Worship](https://pixabay.com/users/arisen_worship-49256057)** 
 
 ## Releasing
 
-For each release, update these together:
+`main` is the live app: GitHub Pages publishes every merge to it straight away. So every PR into `main` that changes the app must be a release, with the version bump in the PR. (0.10.0 was released late because the theme was merged without one, so the live app showed v0.9.0 for a week.) Docs-only PRs, such as the roadmap, don't need a version.
 
-1. `CHANGELOG.md`: a new version section and its compare link at the bottom.
+For each release, update these together, in one commit per version:
+
+1. `CHANGELOG.md`: move the entries from *Unreleased* into a new version section dated today, and add its compare link at the bottom. Use a patch version (0.x.**y**) for fixes and small tweaks, and a minor version (0.**x**.0) for new features or visible redesigns.
 2. The version label in [index.html](index.html) (`app-version`).
 3. `SHELL_CACHE` in [sw.js](sw.js), so installed copies pick up the change.
-4. Commit, then tag it (`git tag v<version>`) and push the tag.
+4. Merge the PR, then tag each release commit on `main` (`git tag v<version> <commit>`) and push the tags (`git push origin --tags`).
 
 Design notes for a release (such as fade-curve charts) go in `docs/`, named with the version they describe.
 
@@ -99,7 +101,8 @@ js/main.js                    wiring
 js/audioEngine.js             voices, fade curves, two-pad limit, looping, panic, stereo/mono
 js/toneEq.js                  tone (warm / bright) filter chain
 js/pads.js                    keys, files, loudness matching
-js/ui.js                      keyboard, key highlights and animations, vertical sliders, toast
+js/ui.js                      keyboard, key highlights, vertical sliders, toast
+js/keyAnimations.js           fading-key pulse and ignored-tap glow (Web Animations API)
 js/notes.js                   floating 8-bit music notes (landscape decoration)
 js/settings.js                localStorage settings
 js/offline.js, sw.js          offline download + service worker

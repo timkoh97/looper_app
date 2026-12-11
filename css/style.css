@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; }
 }
 .key-label { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
 .key-label .sep { display: none; }
-/* --key-rest / --key-rest-text: the key's normal look, also used by the fading pulse */
+/* --key-rest / --key-rest-text: the key's normal look, also read by the fading pulse in js/keyAnimations.js */
 .white {
   --key-rest: var(--white-key); --key-rest-text: #333;
   flex: 1; background: var(--key-rest); color: var(--key-rest-text); border-right: 1px solid #bbb;
@@ -119,17 +119,7 @@ button { font: inherit; color: inherit; }
 .black.unavailable { background: #3a3e48; color: #777; }
 
 .key.active { background: var(--accent); color: #000; }
-/* Outgoing key pulses between dim orange and its normal look (opaque, so nothing shows through) */
-.key.fading { animation: fade-pulse .8s ease-in-out infinite alternate; }
-@keyframes fade-pulse {
-  from { background-color: var(--accent-dim); color: #000; }
-  to   { background-color: var(--key-rest); color: var(--key-rest-text); }
-}
-/* Ignored tap (two pads already crossfading): orange glow fading slowly back to the key's current look */
-.key.ignored { animation: ignored-glow .9s ease-out; }
-@keyframes ignored-glow {
-  from { background-color: var(--accent); color: #000; }
-}
+/* The fading-out pulse and the ignored-tap glow are animated from JS (js/keyAnimations.js) */
 
 /* ---------- Side controls ---------- */
 .panic {
