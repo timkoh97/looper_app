@@ -65,7 +65,8 @@ Replace the Pixabay pads, which the project's licence doesn't cover, with my own
   - 5:00 of steady sound, already fully swelled at 0:00, with no fades or pre-looping.
   - Slow movement that doesn't repeat, so the loop crossfade doesn't bump or dip.
   - About −14 LUFS, with peaks below −1 dBTP (lower if mono clips).
-  - Export 24-bit WAV and encode to AAC once.
+  - Set the Logic project to 48 kHz before recording, not only at bounce.
+  - Export 24-bit, 48 kHz WAV and encode to AAC once, keeping 48 kHz (no `-ar` in ffmpeg).
 - **Sound design starting point** (general advice, not yet tried):
   - Alchemy pad with two layered sources and slow, unsynced LFOs (10–30 s) on filter and detune.
   - Low-pass around 2–4 kHz with no resonance peak; high-pass around 150–200 Hz and a gentle cut around 300–500 Hz to keep it clear of the band.

@@ -113,7 +113,6 @@ button { font: inherit; color: inherit; }
   position: absolute; z-index: 2; background: var(--key-rest); color: var(--key-rest-text); font-size: 13px;
   top: 0; height: 60%; width: 8%; left: calc(var(--pos) * 100% / 7 - 4%);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  outline: 1px solid var(--raised); /* keeps black keys visible against the black page */
 }
 .key.unavailable { cursor: not-allowed; }
 .white.unavailable { background: #c9c9c6; color: #888; }
