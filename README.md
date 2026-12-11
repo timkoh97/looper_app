@@ -73,12 +73,14 @@ Pads by **[Arisen Worship](https://pixabay.com/users/arisen_worship-49256057)** 
 
 ## Releasing
 
-For each release, update these together:
+`main` is the live app: GitHub Pages publishes every merge to it straight away. So every PR into `main` that changes the app must be a release, with the version bump in the PR. (0.10.0 was released late because the theme was merged without one, so the live app showed v0.9.0 for a week.) Docs-only PRs, such as the roadmap, don't need a version.
 
-1. `CHANGELOG.md`: a new version section and its compare link at the bottom.
+For each release, update these together, in one commit per version:
+
+1. `CHANGELOG.md`: move the entries from *Unreleased* into a new version section dated today, and add its compare link at the bottom. Use a patch version (0.x.**y**) for fixes and small tweaks, and a minor version (0.**x**.0) for new features or visible redesigns.
 2. The version label in [index.html](index.html) (`app-version`).
 3. `SHELL_CACHE` in [sw.js](sw.js), so installed copies pick up the change.
-4. Commit, then tag it (`git tag v<version>`) and push the tag.
+4. Merge the PR, then tag each release commit on `main` (`git tag v<version> <commit>`) and push the tags (`git push origin --tags`).
 
 Design notes for a release (such as fade-curve charts) go in `docs/`, named with the version they describe.
 
